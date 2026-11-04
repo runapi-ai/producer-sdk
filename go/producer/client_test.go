@@ -61,3 +61,21 @@ func TestTextToMusicGet(t *testing.T) {
 		t.Fatalf("unexpected duration_seconds: %v", response.Audios[0].DurationSeconds)
 	}
 }
+
+func TestTextToMusicCreateAllowsOmittedTextFields(t *testing.T) {
+	stub := &stubHTTPClient{response: json.RawMessage(`{"id":"task-1","status":"processing"}`)}
+	client := NewClientWithHTTP(stub)
+	if _, err := client.TextToMusic.Create(context.Background(), TextToMusicParams{
+		Model: ModelFuzz20, VocalMode: VocalModeInstrumental,
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	body := stub.body.(map[string]any)
+	if _, ok := body["prompt"]; ok {
+		t.Fatalf("prompt should be omitted: %v", body)
+	}
+	if _, ok := body["lyrics"]; ok {
+		t.Fatalf("lyrics should be omitted: %v", body)
+	}
+}

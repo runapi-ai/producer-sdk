@@ -15,8 +15,8 @@ export type GenerationStage = 'all_audios_ready' | 'failed';
 interface TextToMusicBaseParams {
   /** Producer FUZZ model slug. */
   model: ProducerModel;
-  /** Music style and production brief, from 1 to 200 characters. */
-  prompt: string;
+  /** Optional music style and production brief, up to 200 characters. */
+  prompt?: string;
   /** Optional title for the generated song. */
   title?: string;
   /** URL to receive a webhook notification when the task completes. */
@@ -25,8 +25,8 @@ interface TextToMusicBaseParams {
 
 export interface ExactLyricsParams extends TextToMusicBaseParams {
   vocal_mode: 'exact_lyrics';
-  /** Exact lyrics to sing. */
-  lyrics: string;
+  /** Optional exact lyrics to sing. */
+  lyrics?: string;
 }
 
 export interface InstrumentalParams extends TextToMusicBaseParams {

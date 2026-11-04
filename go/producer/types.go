@@ -25,8 +25,8 @@ const (
 type TextToMusicParams struct {
 	Model       ProducerModel `json:"model" help:"required; Producer FUZZ model slug"`
 	VocalMode   VocalMode     `json:"vocal_mode" help:"required; exact_lyrics or instrumental"`
-	Prompt      string        `json:"prompt" help:"required; music style and production brief, 1-200 characters"`
-	Lyrics      string        `json:"lyrics,omitempty" help:"required for exact_lyrics; exact lyrics to sing; omitted for instrumental"`
+	Prompt      string        `json:"prompt,omitempty" help:"optional; music style and production brief, up to 200 characters"`
+	Lyrics      string        `json:"lyrics,omitempty" help:"optional; exact lyrics to sing; omitted for instrumental"`
 	Title       string        `json:"title,omitempty" help:"optional; music title"`
 	CallbackURL string        `json:"callback_url,omitempty" help:"optional; HTTPS callback URL for completion events"`
 }
