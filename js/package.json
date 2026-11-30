@@ -3,7 +3,7 @@
   "runapi": {
     "slug": "producer"
   },
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "RunAPI Producer SDK for FUZZ exact-lyrics and instrumental music generation in JavaScript, Python, Ruby, Go, Java, and PHP",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

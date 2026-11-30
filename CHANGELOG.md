@@ -1,5 +1,17 @@
 # Changelog
 
+## [python/v0.6.0](https://github.com/runapi-ai/producer-sdk/releases/tag/python%2Fv0.6.0) - 2026-11-30
+
+### Breaking
+- Require Python 3.10 or newer.
+  Migration: Upgrade the Python runtime to 3.10 or newer before installing or upgrading this package.
+
+## [js/v0.3.3](https://github.com/runapi-ai/producer-sdk/releases/tag/js%2Fv0.3.3), [go/v0.3.2](https://github.com/runapi-ai/producer-sdk/releases/tag/go%2Fv0.3.2) - 2026-11-30
+
+### Changed
+- Accept omitted and empty Producer prompt and lyrics values while retaining the instrumental lyrics validation.
+
+
 ## [python/v0.5.0](https://github.com/runapi-ai/producer-sdk/releases/tag/python%2Fv0.5.0) - 2026-11-04
 
 ### Breaking
