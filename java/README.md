@@ -1,8 +1,8 @@
 # Producer Java SDK for RunAPI
 
-[![Maven Central](https://img.shields.io/maven-central/v/ai.runapi/runapi-producer)](https://central.sonatype.com/artifact/ai.runapi/runapi-producer)
+All eight Producer FUZZ models were retired on 2026-12-14: `fuzz-0.8`, `fuzz-1.0`, `fuzz-1.0-pro`, `fuzz-1.1`, `fuzz-1.1-pro`, `fuzz-2.0`, `fuzz-2.0-pro`, and `fuzz-2.0-raw`.
 
-Use the Producer Java SDK for typed FUZZ music generation with exact lyrics or instrumental briefs.
+New generation requests return HTTP 410 (`model_retired`) before task creation or balance deduction. Existing tasks can still be queried with the SDK's get method. The model IDs are not mapped to replacement models.
 
 ## Requirements
 
@@ -28,44 +28,10 @@ Maven:
 </dependency>
 ```
 
-## Quick Start
-
-```java
-import ai.runapi.producer.ProducerClient;
-import ai.runapi.producer.types.CompletedTextToMusicResponse;
-import ai.runapi.producer.types.TextToMusicModel;
-import ai.runapi.producer.types.TextToMusicParams;
-
-ProducerClient client = ProducerClient.builder()
-    .apiKey(System.getenv("RUNAPI_API_KEY"))
-    .build();
-
-CompletedTextToMusicResponse result = client.textToMusic().run(
-    TextToMusicParams.builder()
-        .model(TextToMusicModel.FUZZ_2_0)
-        .vocalMode("exact_lyrics")
-        .prompt("Warm acoustic pop with clear vocals")
-        .lyrics("[Verse]\nMorning light across the room")
-        .title("Morning Light")
-        .build()
-);
-
-System.out.println(result.getAudios().get(0).getAudioUrl());
-```
-
-Use `exact_lyrics` with `lyrics`, or `instrumental` without lyrics. `create(params)` submits a task, `get(id)` retrieves its latest state, and `run(params)` submits and polls until completion.
-
-Completed results expose the audio URL, cover image URL, public model name, title, duration, lyrics, and generation stage. Generated media URLs are temporary; download and store them in durable storage.
-
 ## Links
 
-- Model page: https://runapi.ai/models/producer
+- Retirement status: https://runapi.ai/models/producer
+- Existing task queries: https://runapi.ai/docs/api/producer/text-to-music
 - SDK docs: https://runapi.ai/docs/resources/sdks
-- Product docs: https://runapi.ai/docs/api/producer/text-to-music
-- FUZZ 2.0 details and pricing: https://runapi.ai/models/producer
-- Full catalog: https://runapi.ai/models
-- Repository: https://github.com/runapi-ai/producer-sdk
-
-## License
 
 Licensed under the Apache License, Version 2.0.

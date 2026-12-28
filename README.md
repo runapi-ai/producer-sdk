@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-  Producer FUZZ music generation SDKs for JavaScript, Python, Ruby, Go, Java, and PHP on RunAPI.
+  Producer FUZZ models retired on 2026-12-14; SDKs remain available for historical task queries.
 </p>
 
 <div align="center">
@@ -22,68 +22,12 @@
 </div>
 <br/>
 
-The Producer SDK provides typed clients for generating FUZZ music with exact lyrics or an instrumental production brief. The public `producer-sdk` repository groups the non-PHP language packages, examples, CI, and language release tags. The PHP package is released from a split Composer repository.
-
-## Install
-
-~~~bash
-npm install @runapi.ai/producer
-pip install runapi-producer
-gem install runapi-producer
-go get github.com/runapi-ai/producer-sdk/go@latest
-~~~
-
-Gradle:
-
-~~~kotlin
-dependencies {
-  implementation("ai.runapi:runapi-producer:0.3.0")
-}
-~~~
-
-The PHP package is published from the split Composer repository as `runapi-ai/producer`; see https://github.com/runapi-ai/producer-php for PHP install and examples.
-
-## JavaScript quick start
-
-~~~typescript
-import { ProducerClient } from '@runapi.ai/producer';
-
-const client = new ProducerClient();
-const result = await client.textToMusic.run({
-  model: 'fuzz-2.0',
-  vocal_mode: 'exact_lyrics',
-  prompt: 'Warm acoustic pop with clear vocals',
-  lyrics: '[Verse]\nMorning light across the room',
-  title: 'Morning Light',
-});
-
-console.log(result.audios[0].audio_url);
-~~~
-
-Use vocal_mode exact_lyrics with lyrics, or instrumental without lyrics. Use create, get, and run to submit, inspect, or create-and-poll a task.
-
-Supported models: `fuzz-2.0`, `fuzz-2.0-pro`, `fuzz-2.0-raw`, `fuzz-1.1-pro`, `fuzz-1.0-pro`, `fuzz-1.0`, `fuzz-1.1`, and `fuzz-0.8`.
-
-## Repository layout
-
-- `js/` publishes `@runapi.ai/producer`.
-- `python/` publishes `runapi-producer`.
-- `ruby/` publishes `runapi-producer`.
-- `go/` publishes `github.com/runapi-ai/producer-sdk/go`.
-- `java/` publishes `ai.runapi:runapi-producer`.
-
-Generated media URLs are temporary. Download and store results in your own durable storage.
+All eight Producer FUZZ models retired on 2026-12-14. New generation requests return HTTP 410 (`model_retired`) before task creation or billing. Existing tasks remain queryable; no replacement model is configured.
 
 ## Links
 
-- Model page: https://runapi.ai/models/producer
-- FUZZ 2.0 details and pricing: https://runapi.ai/models/producer/fuzz-2.0
-- Product docs: https://runapi.ai/docs/api/producer/text-to-music
+- Retirement status: https://runapi.ai/models/producer
+- Existing task queries: https://runapi.ai/docs/api/producer/text-to-music
 - SDK docs: https://runapi.ai/docs/resources/sdks
-- PHP package repository: https://github.com/runapi-ai/producer-php
-- Provider page: https://runapi.ai/providers/producer
-- Full catalog: https://runapi.ai/models
-
-## License
 
 Licensed under the Apache License, Version 2.0.

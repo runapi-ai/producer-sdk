@@ -4,13 +4,13 @@ Dir.chdir(__dir__) do
 
   Gem::Specification.new do |spec|
     spec.name = "runapi-producer"
-    spec.version = "0.3.0"
+    spec.version = "0.3.1"
     spec.metadata["runapi_slug"] = "producer"
     spec.authors = ["RunAPI"]
     spec.email = ["contact@runapi.ai"]
 
     spec.summary = "Producer Ruby SDK for RunAPI"
-    spec.description = "Use runapi-producer for FUZZ music generation in Ruby applications and workers."
+    spec.description = "All eight Producer FUZZ models were retired on 2026-12-14: `fuzz-0.8`, `fuzz-1.0`, `fuzz-1.0-pro`, `fuzz-1.1`, `fuzz-1.1-pro`, `fuzz-2.0`, `fuzz-2.0-pro`, and `fuzz-2.0-raw`."
     spec.homepage = "https://runapi.ai/models/producer"
     spec.license = "Apache-2.0"
     spec.required_ruby_version = ">= 3.1.0"

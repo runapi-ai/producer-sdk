@@ -3,8 +3,8 @@
   "runapi": {
     "slug": "producer"
   },
-  "version": "0.3.3",
-  "description": "RunAPI Producer SDK for FUZZ exact-lyrics and instrumental music generation in JavaScript, Python, Ruby, Go, Java, and PHP",
+  "version": "0.3.4",
+  "description": "RunAPI Producer SDK for historical FUZZ task queries. All eight FUZZ models retired on 2026-12-14; new generation requests return HTTP 410.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

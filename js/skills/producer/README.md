@@ -9,7 +9,7 @@
 </div>
 <br/>
 
-Use Producer through the RunAPI CLI for one-off FUZZ music generation from exact lyrics or instrumental briefs. The canonical agent file is skills/producer/SKILL.md.
+All eight Producer FUZZ models retired on 2026-12-14. New generation requests return HTTP 410 (`model_retired`) before task creation or billing. Existing tasks remain queryable; no replacement model is configured. The canonical agent file is skills/producer/SKILL.md.
 
 ## Install
 
@@ -32,17 +32,17 @@ Install the producer skill for me:
 
 Claude Code can also install the repository skill directory into its user skills directory. Codex and Gemini CLI should use their user-level skills directories and keep SKILL.md at skills/producer/SKILL.md.
 
-## Commands
+## Query historical tasks
 
 ~~~shell
-runapi producer text-to-music --input-file text-to-music.json
-runapi producer text-to-music --async --input-file text-to-music.json
 runapi wait <task-id> --service producer --action text-to-music
 ~~~
 
-Use exact_lyrics with lyrics, or instrumental without lyrics.
+Do not submit a new generation request. All FUZZ versions below retired on 2026-12-14.
 
 ## Variants
+
+All variants below are retired; links remain available for historical reference.
 
 - [FUZZ 2.0](https://runapi.ai/models/producer/fuzz-2.0)
 - [FUZZ 2.0 Pro](https://runapi.ai/models/producer/fuzz-2.0-pro)
@@ -56,7 +56,7 @@ Use exact_lyrics with lyrics, or instrumental without lyrics.
 ## Links
 
 - Model page: https://runapi.ai/models/producer
-- Producer model details and pricing: https://runapi.ai/models/producer/fuzz-2.0
+- Producer retirement details: https://runapi.ai/models/producer/fuzz-2.0
 - Product docs: https://runapi.ai/docs/api/producer/text-to-music
 - SDK repository: https://github.com/runapi-ai/producer-sdk
 - Provider page: https://runapi.ai/providers/producer
