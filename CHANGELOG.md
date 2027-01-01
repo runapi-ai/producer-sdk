@@ -1,5 +1,12 @@
 # Changelog
 
+## [java/v0.3.2](https://github.com/runapi-ai/producer-sdk/releases/tag/java%2Fv0.3.2) - 2027-01-01
+
+### Changed
+- Document the 2026-12-14 retirement of all eight Producer FUZZ models and remove new generation examples.
+  Migration: New generation requests return HTTP 410; query existing tasks without submitting replacements.
+
+
 ## [java/v0.3.1](https://github.com/runapi-ai/producer-sdk/releases/tag/java%2Fv0.3.1) - 2027-01-01
 
 ### Changed
